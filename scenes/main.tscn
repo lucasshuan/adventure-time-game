@@ -1,6 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dt6kxptipkat2"]
+[gd_scene load_steps=10 format=4 uid="uid://dt6kxptipkat2"]
 
+[ext_resource type="Texture2D" uid="uid://hrexnpsjjvjb" path="res://assets/sprites/parallax1.png" id="1_jyhfs"]
+[ext_resource type="Script" uid="uid://dxeueyutle1yv" path="res://scripts/moving_cloud.gd" id="1_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://df1bkimf1gjtb" path="res://scenes/player.tscn" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://da2m45tmv8nbb" path="res://assets/sprites/parallax2.png" id="1_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cc5on11toa2hj" path="res://assets/sprites/parallax3.png" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cbo3km4epxj21" path="res://scenes/enemy.tscn" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://cr3ajhkitsqbn" path="res://assets/sprites/tileset.png" id="3_tbgi4"]
 
@@ -24,7 +28,7 @@ sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
+[node name="Background" type="ColorRect" parent="ParallaxBackground"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,15 +36,38 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.467531, 0.859825, 0.864472, 1)
 
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 1)
+motion_mirroring = Vector2(512, 0)
+script = ExtResource("1_o6xl0")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+position = Vector2(257, 185)
+texture = ExtResource("1_tefeu")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.4, 1)
+motion_mirroring = Vector2(512, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(257, 261)
+texture = ExtResource("1_tbgi4")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(512, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(257, 261)
+texture = ExtResource("1_jyhfs")
+
 [node name="Entities" type="Node2D" parent="."]
 
 [node name="Player" parent="Entities" instance=ExtResource("1_sugp2")]
 position = Vector2(335, 197)
-collision_layer = 2
 
 [node name="Enemy" parent="Entities" instance=ExtResource("2_jyhfs")]
 position = Vector2(511, 185)
-collision_layer = 4
 
 [node name="Enemy2" parent="Entities" instance=ExtResource("2_jyhfs")]
 position = Vector2(571, 201)
@@ -49,12 +76,13 @@ position = Vector2(571, 201)
 position = Vector2(609, 201)
 
 [node name="Enemy5" parent="Entities" instance=ExtResource("2_jyhfs")]
+visible = false
 position = Vector2(476, 201)
 
 [node name="Enemy6" parent="Entities" instance=ExtResource("2_jyhfs")]
 position = Vector2(451, 201)
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="Layer0" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAUAA0AAAAAAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAXAA0AAAAAAAAAAAAYAA0AAAAAAAAAAAAbAA0AAAAAAAAAAAAcAA0AAAAAAAAAAAAeAA0AAAAAAAAAAAAdAA0AAAAAAAAAAAAfAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAfAA0AAAADAAAAAAAgAA0AAAABAAAAAAAgAA4AAAADAAAAAAAfAA4AAAACAAAAAAAdAA4AAAABAAAAAAAeAA4AAAADAAAAAAAcAA4AAAADAAAAAAAbAA4AAAADAAAAAAAYAA4AAAADAAAAAAAXAA4AAAACAAAAAAAWAA4AAAADAAAAAAAVAA4AAAABAAAAAAAUAA4AAAACAAAAAAAUAA8AAAADAAAAAAAVAA8AAAADAAAAAAAVABAAAAADAAAAAAAWABAAAAADAAAAAAAXABAAAAABAAAAAAAYABAAAAACAAAAAAAYAA8AAAADAAAAAAAXAA8AAAADAAAAAAAWAA8AAAADAAAAAAAUABAAAAADAAAAAAAbAA8AAAADAAAAAAAcAA8AAAACAAAAAAAdAA8AAAADAAAAAAAeAA8AAAADAAAAAAAfAA8AAAADAAAAAAAgAA8AAAADAAAAAAAgABAAAAADAAAAAAAfABAAAAADAAAAAAAeABAAAAABAAAAAAAdABAAAAADAAAAAAAcABAAAAADAAAAAAAbABAAAAACAAAAAAAbABEAAAADAAAAAAAcABEAAAADAAAAAAAdABEAAAADAAAAAAAeABEAAAADAAAAAAAfABEAAAADAAAAAAAgABEAAAADAAAAAAAYABEAAAADAAAAAAAXABEAAAADAAAAAAAWABEAAAADAAAAAAAVABEAAAADAAAAAAAUABEAAAADAAAAAAAXAAwAAAAAAAEAAAAeAAwAAAAAAAEAAAAgAAsAAAAAAAEAAAAkAA0AAAAAAAAAAAAkAA4AAAADAAAAAAAkAA8AAAADAAAAAAAkABAAAAADAAAAAAAkABEAAAACAAAAAAAlAA0AAAAAAAAAAAAlAA4AAAADAAAAAAAlAA8AAAABAAAAAAAlABAAAAADAAAAAAAlABEAAAADAAAAAAAmAA0AAAAAAAAAAAAmAA4AAAADAAAAAAAmAA8AAAADAAAAAAAmABAAAAADAAAAAAAmABEAAAADAAAAAAAnAA0AAAAAAAAAAAAnAA4AAAADAAAAAAAnAA8AAAADAAAAAAAnABAAAAACAAAAAAAnABEAAAADAAAAAAAoAA0AAAACAAAAAAAoAA4AAAABAAAAAAAoAA8AAAADAAAAAAAoABAAAAADAAAAAAAoABEAAAADAAAAAAApAAsAAAAAAAAAAAApAAwAAAACAAAAAAApAA0AAAADAAAAAAApAA4AAAADAAAAAAApAA8AAAADAAAAAAApABAAAAADAAAAAAApABEAAAADAAAAAAAjAA0AAAAAAAAAAAAjAA4AAAADAAAAAAAjAA8AAAADAAAAAAAjABAAAAADAAAAAAAjABEAAAADAAAAAAAoAAwAAAAAAAAAAAAkAAwAAAAAAAEAAAA=")
 tile_set = SubResource("TileSet_7mycd")
-format = 2
-layer_0/tile_data = PackedInt32Array(851988, 0, 0, 851989, 0, 0, 851990, 0, 0, 851991, 0, 0, 851992, 0, 0, 851995, 0, 0, 851996, 0, 0, 851998, 0, 0, 851997, 0, 0, 786463, 0, 0, 786464, 0, 0, 851999, 196608, 0, 852000, 65536, 0, 917536, 196608, 0, 917535, 131072, 0, 917533, 65536, 0, 917534, 196608, 0, 917532, 196608, 0, 917531, 196608, 0, 917528, 196608, 0, 917527, 131072, 0, 917526, 196608, 0, 917525, 65536, 0, 917524, 131072, 0, 983060, 196608, 0, 983061, 196608, 0, 1048597, 196608, 0, 1048598, 196608, 0, 1048599, 65536, 0, 1048600, 131072, 0, 983064, 196608, 0, 983063, 196608, 0, 983062, 196608, 0, 1048596, 196608, 0, 983067, 196608, 0, 983068, 131072, 0, 983069, 196608, 0, 983070, 196608, 0, 983071, 196608, 0, 983072, 196608, 0, 1048608, 196608, 0, 1048607, 196608, 0, 1048606, 65536, 0, 1048605, 196608, 0, 1048604, 196608, 0, 1048603, 131072, 0, 1114139, 196608, 0, 1114140, 196608, 0, 1114141, 196608, 0, 1114142, 196608, 0, 1114143, 196608, 0, 1114144, 196608, 0, 1114136, 196608, 0, 1114135, 196608, 0, 1114134, 196608, 0, 1114133, 196608, 0, 1114132, 196608, 0, 786455, 0, 1, 786462, 0, 1, 720928, 0, 1, 852004, 0, 0, 917540, 196608, 0, 983076, 196608, 0, 1048612, 196608, 0, 1114148, 131072, 0, 852005, 0, 0, 917541, 196608, 0, 983077, 65536, 0, 1048613, 196608, 0, 1114149, 196608, 0, 852006, 0, 0, 917542, 196608, 0, 983078, 196608, 0, 1048614, 196608, 0, 1114150, 196608, 0, 852007, 0, 0, 917543, 196608, 0, 983079, 196608, 0, 1048615, 131072, 0, 1114151, 196608, 0, 852008, 131072, 0, 917544, 65536, 0, 983080, 196608, 0, 1048616, 196608, 0, 1114152, 196608, 0, 720937, 0, 0, 786473, 131072, 0, 852009, 196608, 0, 917545, 196608, 0, 983081, 196608, 0, 1048617, 196608, 0, 1114153, 196608, 0, 852003, 0, 0, 917539, 196608, 0, 983075, 196608, 0, 1048611, 196608, 0, 1114147, 196608, 0, 786472, 0, 0, 786468, 0, 1)
