@@ -7,7 +7,7 @@
 bg_color = Color(0.10748, 0.10748, 0.10748, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
-bg_color = Color(0.237164, 0.730439, 0.306318, 1)
+bg_color = Color(0.950957, 0.390576, 0.626045, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
 atlas = ExtResource("2_qhqgy")
