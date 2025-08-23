@@ -1,4 +1,5 @@
-extends CharacterBody2D
+extends Entity
+class_name Enemy
 
 const SPEED: float = 80
 const GRAVITY: int = 460
@@ -6,6 +7,8 @@ const JUMP_SPEED: float = 160
 const JUMP_CHANCE: int = 100
 
 func _physics_process(delta):
+	super(delta)
+	
 	velocity.y += GRAVITY * delta
 	velocity.x = randi_range(-1, 1) * SPEED
 	

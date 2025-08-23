@@ -1,35 +1,50 @@
-extends CharacterBody2D
+extends Entity
+class_name Player
 
 const SPEED: int = 80
 const GRAVITY: int = 460
 const JUMP_SPEED: int = 160
 const ENERGY_INCREASE: float = 20
 const ENERGY_COST: float = 20
-const MAX_ENERGY: float = 100
-const MAX_PAST: int = 400
-const SPEED_SCALE: float = 2.0 
+const MAX_ENERGY: float = 100 
 
-var past: Array = []
+var energy: float = 0
 
-@onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 @onready var energy_bar: ProgressBar = get_node("EnergyBar")
 
-func _physics_process(delta):
-	if Input.is_action_pressed("rewind") and energy_bar.value > 0:
+signal rewinding(toggled: bool)
+
+func _ready() -> void:
+	player = self
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	
+	if Input.is_action_pressed("rewind") and energy > 0:
 		energy_bar.show()
-		rewind(delta)
+		energy -= ENERGY_COST * delta
+		energy_bar.value = energy
+		if not is_rewinding:
+			rewinding.emit(true)
 		return
+	elif is_rewinding:
+		rewinding.emit(false)
 	
 	sprite.speed_scale = SPEED_SCALE
-	
-	if energy_bar.value < MAX_ENERGY:
+	 
+	if energy < MAX_ENERGY:
 		energy_bar.show()
-		energy_bar.value += ENERGY_INCREASE * delta
+		energy += ENERGY_INCREASE * delta
+		energy_bar.value = energy 
 	else:
 		energy_bar.hide()
 	
-	save_position()
+	update_velocity(delta)
+	update_animation()
 	
+	move_and_slide()
+
+func update_velocity(delta):
 	velocity.y += GRAVITY * delta
 	
 	if Input.is_action_pressed("right"):
@@ -43,7 +58,8 @@ func _physics_process(delta):
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = -JUMP_SPEED
-	
+
+func update_animation() -> void:
 	if is_on_floor():
 		if velocity.x != 0:
 			sprite.play("walk")
@@ -54,28 +70,3 @@ func _physics_process(delta):
 			sprite.play("fall")
 		else:
 			sprite.play("jump")
-	
-	move_and_slide()
-
-func rewind(delta):
-	sprite.speed_scale = -3.0
-	
-	energy_bar.value -= ENERGY_COST * delta
-	
-	var prev = past.pop_back()
-	
-	position = prev.position
-	velocity = prev.velocity
-	sprite.set_animation(prev.animation)
-	sprite.set_flip_h(prev.flip_h)
-
-func save_position():
-	if past.size() == MAX_PAST:
-		past.pop_front()
-	
-	past.append({ 
-		"position": position, 
-		"animation": sprite.animation, 
-		"flip_h": sprite.flip_h,
-		"velocity": velocity,
-	})
