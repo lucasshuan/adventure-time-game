@@ -68,6 +68,7 @@ position = Vector2(335, 197)
 
 [node name="Camera2D" type="Camera2D" parent="Entities/Player"]
 zoom = Vector2(4, 4)
+limit_left = 220
 limit_bottom = 286
 position_smoothing_enabled = true
 editor_draw_limits = true
