@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func update_velocity(delta):
+func update_velocity(delta: float) -> void:
 	velocity.y += GRAVITY * delta
 	
 	if Input.is_action_pressed("right"):

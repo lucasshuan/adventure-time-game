@@ -6,7 +6,7 @@ const GRAVITY: int = 460
 const JUMP_SPEED: float = 160
 const JUMP_CHANCE: int = 100
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	super(delta)
 	
 	velocity.y += GRAVITY * delta
